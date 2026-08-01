@@ -1,0 +1,92 @@
+/* 인포그래픽 디자인 토큰 — v1 (260726)
+ *
+ * 색은 장식이 아니라 역할이다. 3색 고정 + 알파 파생만 허용.
+ * 새 색을 추가하고 싶으면 여기에 먼저 선언하고 CHANGELOG에 이유를 남긴다.
+ * 1920x1080 영상 오버레이 기준.
+ */
+
+:root {
+  /* ── 색: 역할 3개 ───────────────────────────────── */
+  --bg:          #000000;                  /* 배경 = 검정 고정 */
+  --ink:         #ffffff;                  /* 본문·라벨 */
+  --accent:      #d0fe18;                  /* 라임 = "이 화면의 정답 1개"에만 */
+  --on-accent:   #000000;                  /* 라임 면 위 글자는 반드시 검정 */
+  --ink-dim:     rgba(255, 255, 255, .62); /* 부가설명·출처 */
+  --line:        rgba(255, 255, 255, .18); /* 구분선·카드 테두리 */
+  --accent-dim:  rgba(208, 254, 24, .14);  /* 라임 배경 은은하게 */
+
+  /* ── 타이포: 1080p 시청 + 모바일 축소 대응 하한선 ── */
+  --f-hero:      96px;   /* 84~110 */
+  --f-section:   52px;   /* 48~56  */
+  --f-number:   140px;   /* 120~160 — 데이터 앵커 */
+  --f-item:      38px;   /* 34~40  */
+  --f-body:      30px;   /* 28px 미만 금지 */
+  --f-caption:   23px;   /* 22~24  */
+
+  --w-bold: 700;
+  --w-black: 800;
+  --lh-tight: 1.1;
+  --lh-body: 1.5;
+  /* 한글은 음수 자간 과다 금지 (받침 붙음) */
+  --track-ko: -0.01em;
+
+  /* ── 스페이싱: 8px 배수 ─────────────────────────── */
+  --s1: 8px;  --s2: 16px; --s3: 24px;
+  --s4: 32px; --s6: 48px; --s8: 64px; --s12: 96px;
+
+  /* ── 안전영역 ──────────────────────────────────── */
+  --safe-x: 96px;    /* 좌우 여백 */
+  --safe-top: 96px;
+  --safe-bottom: 140px;  /* 자막·플랫폼 UI 구역 — 정보 배치 금지 */
+
+  --radius: 18px;
+  --border-w: 2px;
+
+  --font: "GmarketSansBold", "Pretendard", "Apple SD Gothic Neo", sans-serif;
+}
+
+/* 영상 위 알파 합성이 필요하면 이 클래스를 body에 붙인다 */
+.transparent { --bg: transparent; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  width: 1920px; height: 1080px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  letter-spacing: var(--track-ko);
+  word-break: keep-all;      /* 한글 어절 단위 줄바꿈 */
+  overflow: hidden;
+}
+
+.stage {
+  width: 100%; height: 100%;
+  padding: var(--safe-top) var(--safe-x) var(--safe-bottom);
+  display: flex; flex-direction: column;
+}
+
+/* ── 공통 요소 ─────────────────────────────────────── */
+.eyebrow { font-size: var(--f-caption); color: var(--ink-dim);
+           letter-spacing: .18em; margin-bottom: var(--s2); }
+.hero    { font-size: var(--f-hero); font-weight: var(--w-black);
+           line-height: var(--lh-tight); }
+.hero em { font-style: normal; background: var(--accent);
+           color: var(--on-accent); padding: 0 .12em; border-radius: 6px; }
+.section-title { font-size: var(--f-section); font-weight: var(--w-bold); }
+.body    { font-size: var(--f-body); color: var(--ink-dim);
+           line-height: var(--lh-body); font-weight: 500; }
+.caption { font-size: var(--f-caption); color: var(--ink-dim); }
+
+.num { font-size: var(--f-number); font-weight: var(--w-black);
+       line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+
+.card { border: var(--border-w) solid var(--line); border-radius: var(--radius);
+        padding: var(--s4); display: flex; flex-direction: column; gap: var(--s2); }
+.card.is-accent { border-color: var(--accent); background: var(--accent-dim); }
+.card.is-solid  { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.card.is-solid .body, .card.is-solid .caption { color: rgba(0,0,0,.72); }
+.card.is-solid .num { color: var(--on-accent); }
+
+.item-title { font-size: var(--f-item); font-weight: var(--w-bold); }
+.rule { height: 2px; background: var(--line); border: 0; }

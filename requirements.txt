@@ -1,0 +1,3 @@
+PyYAML>=6.0
+Pillow>=10.0
+playwright>=1.40   # 인포그래픽 카드 HTML→PNG 렌더 (설치 후 `playwright install chromium`)

@@ -1,0 +1,80 @@
+# 인포그래픽 레이아웃 사전 — v1 (260726)
+#
+# ⚠️ 이 파일은 박제가 아니라 "자라는 사전"이다.
+#    새 레이아웃이 필요하면 항목을 추가하고 CHANGELOG.md에 왜 추가했는지 남긴다.
+#    쓸모없다고 판명되면 status: retired 로 내린다.
+#
+# 고르는 법: "내용이 어떤 모양인가"로 고른다. 예쁜 걸 고르지 않는다.
+# 출처: MuseUI(MIT) 21종 온톨로지에서 1080p·3색 제약에 맞는 것만 선별·번역.
+
+meta:
+  version: 1
+  canvas: [1920, 1080]
+  palette_locked: true   # 라임/검정/흰색 3색 + 알파 파생만
+
+layouts:
+  - id: binary-comparison
+    name: 양자 비교
+    when: 두 선택지를 맞대어 볼 때 (A vs B, 도입 전 vs 후)
+    requires: [좌우 각 3~4개 항목, 각 항목 한 줄 설명]
+    accent_rule: 우리가 미는 쪽 카드만 라임 테두리
+    example: 클로드 vs 코덱스 (비용·디자인·코딩)
+
+  - id: linear-progression
+    name: 단계 진행
+    when: 순서가 정보의 뼈대일 때 (1→2→3, 프로세스)
+    requires: [3~5단계, 단계별 제목 + 한 줄, 진행 방향 화살표]
+    accent_rule: 현재/핵심 단계 1개만 라임
+    example: 구글드라이브 → 제미나이 정리 → DB 완성
+
+  - id: hub-spoke
+    name: 허브-스포크
+    when: 중심 하나에 여러 개가 붙을 때 (연동 구조, API)
+    requires: [중심 1개, 위성 3~6개, 연결선]
+    accent_rule: 중심만 라임 면(solid)
+    example: 구글드라이브 ↔ 클로드/코덱스/힉스필드 API 연동
+
+  - id: bento-grid
+    name: 벤토 그리드
+    when: 병렬 항목을 한눈에 (기능 나열, 요약 카드)
+    requires: [3~6블록, 블록마다 숫자 또는 아이콘 + 한 줄]
+    accent_rule: 가장 중요한 블록 1개만 라임
+    example: AX 도입 시 바뀌는 것 4가지
+
+  - id: funnel
+    name: 퍼널
+    when: 좁혀지는 흐름 (유입→전환, 걸러짐)
+    requires: [3~4단, 단계별 수치]
+    accent_rule: 최종 단계만 라임
+    example: 문의 → 상담 → 계약
+
+  - id: comparison-matrix
+    name: 비교 매트릭스
+    when: 여러 항목 × 여러 기준 (표가 정답일 때)
+    requires: [행 3~5, 열 2~4, 헤더 명확]
+    accent_rule: 승자 셀만 라임 텍스트
+    example: 요금제 3종 × 기능 4개
+
+  - id: hierarchical-layers
+    name: 계층 레이어
+    when: 위아래로 쌓인 구조 (기반→응용, 피라미드)
+    requires: [3~4층, 층마다 이름 + 한 줄]
+    accent_rule: 기반층 또는 최상층 1개만 라임
+    example: DB(뇌) → API → 에이전트
+
+  - id: stat-anchor
+    name: 숫자 앵커
+    when: 숫자 하나가 메시지 전부일 때
+    requires: [초대형 숫자 1개, 단위, 한 줄 설명, 보조 지표 최대 2개]
+    accent_rule: 숫자만 라임 (--f-number 140px)
+    example: 9,900원 × 10명 = 99,000원/월
+
+# 의도적 고밀도 — 카운트 캡의 유일한 예외
+dense_modules:
+  id: dense-modules
+  name: 고밀도 모듈
+  when: 정보량 자체가 메시지일 때만 (남용 금지)
+  requires:
+    - 6~7개 모듈
+    - 모듈마다 구체 숫자/고유명사 필수 (빈 장식 모듈 금지)
+  note: 이 레이아웃만 "블록 3~6개" 상한의 예외. 나머지 캡은 그대로 적용.
